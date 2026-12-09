@@ -3,6 +3,7 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { X } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
+import { BrandCopy } from "@/components/BrandCopy";
 import { buttonVariants } from "@/components/ui/button";
 import { legalDisclaimerPath, type Locale } from "@/i18n/config";
 import type { UiCopy } from "@/i18n/types";
@@ -46,7 +47,7 @@ export function PracticeAreaDialog({ area, language, ui, legalHeading, onConsult
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-6 sm:px-9 sm:py-8">
           <Dialog.Description className="m-0 max-w-[60ch] text-[16px] leading-[1.65] text-[#3B3B3B] sm:text-[17px]">
-            {area.details.introduction}
+            <BrandCopy>{area.details.introduction}</BrandCopy>
           </Dialog.Description>
           <div className="mt-8 border-t border-line pt-7">
             <h3 className="m-0 font-heading text-[26px] leading-[1.15] font-bold sm:text-[29px]">

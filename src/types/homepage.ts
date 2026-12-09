@@ -12,8 +12,7 @@ export interface HeroPhotoContent {
   brandDescriptor: string;
   primaryLine1: string;
   primaryLine2: string;
-  headlineLine1: string;
-  headlineLine2: string;
+  headline: string;
   subhead: string;
   subheadEmphasis: string;
   trustLine: string;
@@ -34,6 +33,11 @@ export interface LegalMatterContent {
   subheading: string;
   yesReveal: LegalMatterReveal;
   noReveal: LegalMatterReveal;
+  supportingHeading: string;
+  supportingEmphasis: string;
+  supportingBody: string;
+  expectationsHeading: string;
+  expectations: { title: string; body: string }[];
 }
 
 export interface WhyChooseItem {

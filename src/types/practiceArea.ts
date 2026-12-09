@@ -11,7 +11,7 @@ export type PracticeAreaId = (typeof practiceAreaIds)[number];
 
 export interface PracticeAreaDetails {
   introduction: string;
-  keyPoints: readonly [string, string, string];
+  keyPoints: readonly string[];
 }
 
 export interface PracticeArea {

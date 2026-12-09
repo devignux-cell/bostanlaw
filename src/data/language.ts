@@ -18,7 +18,7 @@ export const uiContent = {
     },
     practiceAreas: {
       heading: "Practice Areas",
-      subheading: "If it caused you harm, we handle it.",
+      subheading: "Every injury has a story. We make sure yours is heard.",
       ctaIntro: "If Any of These Sound Familiar,",
       ctaStrong: "Let's Talk.",
       ctaLabel: "Get your free consultation",
@@ -32,7 +32,7 @@ export const uiContent = {
     },
     whyChoose: {
       headingLead: "Why Clients Trust",
-      subheading: "Serving people throughout Massachusetts",
+      subheading: "Straight answers. Personal attention. Proven commitment.",
     },
     faq: {
       heading: "Common questions",
@@ -86,7 +86,7 @@ export const uiContent = {
     },
     practiceAreas: {
       heading: "Areas de practica",
-      subheading: "Si le causo dano, podemos ayudarle.",
+      subheading: "Cada lesión tiene una historia. Nos aseguramos de que la suya se escuche.",
       ctaIntro: "Si algo de esto le suena familiar,",
       ctaStrong: "hablemos.",
       ctaLabel: "Obtenga su consulta gratis",
@@ -100,7 +100,7 @@ export const uiContent = {
     },
     whyChoose: {
       headingLead: "Por que los clientes confian en",
-      subheading: "Atendemos a personas en todo Massachusetts",
+      subheading: "Respuestas claras. Atención personalizada. Compromiso demostrado.",
     },
     faq: {
       heading: "Preguntas frecuentes",

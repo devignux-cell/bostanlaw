@@ -60,7 +60,11 @@ export function buildHomePageJsonLd(locale: Locale, dictionary: Dictionary): Rec
         "@type": "FAQPage",
         "@id": `${url}#faq`,
         inLanguage: locale,
-        mainEntity: dictionary.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
+        mainEntity: dictionary.faqs.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: typeof answer === "string" ? answer : answer.join("") },
+        })),
       },
     ],
   };

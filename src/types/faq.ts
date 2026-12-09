@@ -1,4 +1,4 @@
 export interface Faq {
   question: string;
-  answer: string;
+  answer: string | [before: string, emphasis: string, after: string];
 }

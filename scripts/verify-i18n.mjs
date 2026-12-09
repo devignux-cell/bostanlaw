@@ -5,12 +5,12 @@ import { join } from "node:path";
 const dir = join(process.cwd(), ".next/server/app");
 const origin = "https://bostanlaw.com";
 const pages = {
-  en: ["index.html", "You focus on healing."],
-  es: ["es.html", "Usted se concentra en sanar."],
-  kea: ["kea.html", "Konsentra na bu midjora."],
-  ht: ["ht.html", "Konsantre w sou geri."],
-  ru: ["ru.html", "Главное — ваше здоровье."],
-  fr: ["fr.html", "Concentrez-vous sur votre guérison."],
+  en: ["index.html", "Hurt in an accident? Call Stan!"],
+  es: ["es.html", "¿Se lesionó en un accidente? ¡Llame a Stan!"],
+  kea: ["kea.html", "Bu fika feridu na un asidenti? Txoma Stan!"],
+  ht: ["ht.html", "Ou blese nan yon aksidan? Rele Stan!"],
+  ru: ["ru.html", "Пострадали в аварии? Позвоните Стэну!"],
+  fr: ["fr.html", "Vous avez été blessé dans un accident ? Appelez Stan !"],
 };
 const primaryHeadlines = {
   en: ["Injured?", "CALL STAN"],
@@ -47,7 +47,9 @@ for (const [code, [file, hero]] of Object.entries(pages)) {
     assert.ok(page.includes(line), `${code} primary hero message`);
   }
   assert.ok(page.includes(teamCopy[code][0]), `${code} team heading`);
-  assert.ok(page.includes(teamCopy[code][1]), `${code} full bio is server rendered`);
+  const team = page.match(/<section id="team"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const teamText = team.replace(/<img\b[^>]*\balt="(BOSTAN LAW)"[^>]*>/g, "$1").replace(/<[^>]+>/g, "");
+  assert.ok(teamText.includes(teamCopy[code][1]), `${code} full bio is server rendered`);
   assert.ok(page.includes(legalCopy[code][1]), `${code} contact warning`);
   assert.ok(page.indexOf('id="areas"') < page.indexOf('class="why-choose-us'), `${code} values after practice areas`);
   assert.ok(!page.includes('id="accident-information"'), `${code} obsolete resource section removed`);
@@ -80,7 +82,7 @@ for (const [code, [file, hero]] of Object.entries(pages)) {
     assert.ok(page.includes(item.name), `${code} FAQ question matches rendered content`);
     assert.ok(page.includes(item.acceptedAnswer.text), `${code} FAQ answer matches rendered content`);
   }
-  if (code !== "en") assert.ok(!page.includes("You focus on healing."), `${code} has no English hero`);
+  if (code !== "en") assert.ok(!page.includes(pages.en[1]), `${code} has no English hero`);
 
   const legalFile = code === "en" ? "legal-disclaimer.html" : join(code, "legal-disclaimer.html");
   const legalPage = readFileSync(join(dir, legalFile), "utf8");

@@ -1,31 +1,27 @@
 "use client";
 
 import Image from "next/image";
+import { BrandCopy } from "@/components/BrandCopy";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { originalSiteLogo, siteConfig } from "@/data/site";
+import { siteConfig } from "@/data/site";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export function WhyChooseUs() {
-  const ref = useScrollReveal<HTMLDivElement>({ stagger: true });
+  const headingRef = useScrollReveal<HTMLDivElement>();
+  const ref = useScrollReveal<HTMLDivElement>({ mode: "stagger" });
   const { dictionary, ui } = useLanguage();
   const { whyChoose } = dictionary.homepage;
 
   return (
     <section className="why-choose-us border-y border-line bg-cream">
       <div className="mx-auto max-w-[1200px] px-7 py-22">
-        <div className="mb-17 flex flex-col gap-2 text-center sm:text-left">
-          <h2 className="m-0 flex flex-col items-center gap-x-2 gap-y-1 text-[clamp(34px,4.5vw,52px)] leading-[1.1] sm:flex-row sm:flex-wrap sm:justify-start">
-            <span>{ui.whyChoose.headingLead}</span>
-            <span className="why-choose-wordmark">
-              <Image
-                {...originalSiteLogo}
-                alt={siteConfig.name}
-                className="why-choose-wordmark-image"
-                unoptimized
-              />
-            </span>
+        <div ref={headingRef} className="mb-17 flex flex-col gap-2 text-center sm:text-left">
+          <h2 className="m-0 text-[clamp(34px,4.5vw,52px)] leading-[1.1] text-balance">
+            <BrandCopy sizes="(min-width: 1156px) 224px, (min-width: 756px) 20vw, 146px">
+              {`${ui.whyChoose.headingLead} ${siteConfig.name}`}
+            </BrandCopy>
           </h2>
-          <p className="mx-auto max-w-[30rem] text-xl leading-[1.5] text-subtle-fg sm:mx-0 sm:max-w-none">
+          <p className="mx-auto max-w-[30rem] text-xl leading-[1.5] font-semibold text-muted-fg italic sm:mx-0 sm:max-w-none">
             {ui.whyChoose.subheading}
           </p>
         </div>
