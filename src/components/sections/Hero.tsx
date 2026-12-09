@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Phone, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { siteConfig } from "@/data/site";
+import { siteConfig, siteLogo } from "@/data/site";
 import { cn, toTelHref } from "@/lib/utils";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -159,11 +159,9 @@ function HeroCentered() {
   return (
     <div className="px-7 pt-21 pb-[76px] text-center">
       <Image
-        src="/optimized/bostanlawlogo.webp"
+        {...siteLogo}
         alt={siteConfig.name}
-        width={512}
-        height={341}
-        className="mx-auto mb-10 h-[clamp(34px,5vw,58px)] w-auto"
+        className="mx-auto mb-10 h-[clamp(34px,5vw,58px)] w-[clamp(51px,7.5vw,87px)] object-contain"
       />
       <div className="mb-[22px] inline-flex items-center gap-2.5 text-[13px] font-bold tracking-[0.08em] text-subtle-fg uppercase">
         {hero.eyebrow} · {siteConfig.location}
@@ -198,15 +196,9 @@ function HeroPhoto() {
     if (!background || !content || !portrait || !trigger) return;
 
     const media = gsap.matchMedia();
+    let hasEntered = false;
 
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.set([content, portrait], { autoAlpha: 0, y: 36 });
-
-      gsap
-        .timeline({ defaults: { ease: "expo.out" } })
-        .to(content, { autoAlpha: 1, y: 0, duration: 1.35 })
-        .to(portrait, { autoAlpha: 1, y: 0, duration: 1.65 }, "-=0.38");
-
+    media.add("(width >= 48rem) and (prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
         background,
         { yPercent: -3 },
@@ -224,6 +216,26 @@ function HeroPhoto() {
       );
     });
 
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      if (hasEntered || trigger.getBoundingClientRect().bottom <= 0) return;
+      hasEntered = true;
+
+      const entrance = gsap.timeline();
+      if (window.matchMedia("(width < 48rem)").matches) {
+        entrance
+          .from(content, { opacity: 0.55, y: 12, duration: 0.65, ease: "power3.out", clearProps: "opacity,transform" })
+          .from(portrait, { opacity: 0.35, y: 16, duration: 0.74, ease: "power3.out", clearProps: "opacity,transform" }, 0.1);
+      } else {
+        entrance
+          .fromTo(content, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1.35, ease: "expo.out" })
+          .fromTo(portrait, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1.65, ease: "expo.out" }, "-=0.38");
+      }
+
+      const settleOnFocus = () => { entrance.progress(1); };
+      trigger.addEventListener("focusin", settleOnFocus);
+      return () => trigger.removeEventListener("focusin", settleOnFocus);
+    });
+
     media.add("(prefers-reduced-motion: reduce)", () => {
       gsap.set([content, portrait], { autoAlpha: 1, y: 0 });
     });
@@ -233,7 +245,7 @@ function HeroPhoto() {
 
   return (
     <>
-      <div ref={backgroundRef} className="absolute inset-x-0 -top-[6%] -bottom-[6%] will-change-transform">
+      <div ref={backgroundRef} className="absolute inset-x-0 -top-[6%] -bottom-[6%] motion-safe:md:will-change-transform">
         <Image
           src="/optimized/hero-background.webp"
           alt=""
@@ -243,56 +255,54 @@ function HeroPhoto() {
           className="object-cover"
         />
       </div>
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(264.57deg, rgba(255,185,185,0.058) 6%, rgba(255,255,255,0.672) 94%)",
-        }}
-      />
-      <div className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-10 px-7 pt-[116px] sm:pt-[150px] lg:flex-row lg:items-start lg:justify-between lg:pt-[164px]">
-        <div className="hero-photo-content min-w-0 w-full max-w-[600px] pb-12 lg:pb-20">
-          <div className="hero-brand-lockup w-full max-w-[31rem]">
+      <div className="hero-photo-veil absolute inset-0" />
+      <div className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-5 px-7 pt-[104px] sm:pt-[150px] md:gap-10 lg:flex-row lg:items-start lg:justify-between lg:pt-[164px]">
+        <div className="hero-photo-content min-w-0 w-full max-w-[600px] pb-4 md:pb-12 lg:pb-20">
+          <div className="hero-brand-lockup w-full max-w-[31rem] max-md:mx-auto max-md:max-w-[22rem]">
             <div data-hero-brand-slot className="aspect-[3/1] w-full" aria-hidden="true" />
             <p data-hero-brand-descriptor className="font-heading text-[clamp(18px,2vw,25px)] leading-none font-bold tracking-[0.01em] text-ink uppercase">
-              {heroPhoto.brandDescriptor}
+              {language === "en" ? (
+                <Image
+                  src="/optimized/injury-attorney-wordmark.webp"
+                  alt={heroPhoto.brandDescriptor}
+                  width={640}
+                  height={87}
+                  className="h-[0.85em] w-auto max-md:mx-auto"
+                  unoptimized
+                />
+              ) : heroPhoto.brandDescriptor}
             </p>
           </div>
           <div ref={contentRef}>
-            <h1 className={cn("hero-title mt-6 text-ink", language === "es" && "hero-title--spanish", language === "ru" && "hero-title--cyrillic")}>
+            <h1 className={cn("hero-title mt-6 text-ink max-md:text-balance", language === "es" && "hero-title--spanish", language === "ru" && "hero-title--cyrillic")}>
               <span className="hero-title-lead">{heroPhoto.primaryLine1}</span>{" "}
               <span className="tracking-[-0.01em] text-brand">
                 {hasStanWordmark ? (
                   <>
                     <span className="sr-only">{heroPhoto.primaryLine2}</span>
-                    <span aria-hidden="true">
+                    <span aria-hidden="true" className="inline-block whitespace-nowrap">
                       {heroPhoto.primaryLine2.slice(0, -"STAN".length)}
-                      <span className="inline-block whitespace-nowrap">
-                        ST<span className="relative inline-block align-baseline">
-                          <span className="invisible">A</span>
-                          <Image
-                            src="/optimized/stan-letter-a.webp"
-                            alt=""
-                            width={297}
-                            height={285}
-                            unoptimized
-                            className="absolute bottom-[.08em] left-1/2 h-[.84em] w-auto max-w-none -translate-x-1/2"
-                          />
-                        </span>N
-                      </span>
+                      <Image
+                        src="/optimized/stan-wordmark.webp"
+                        alt=""
+                        width={720}
+                        height={277}
+                        unoptimized
+                        className="inline-block h-[0.75em] w-auto align-[-0.02em]"
+                      />
                     </span>
                   </>
                 ) : heroPhoto.primaryLine2}
               </span>
             </h1>
-            <p className="mt-5 max-w-[560px] text-[clamp(17px,1.6vw,20px)] leading-[1.35] font-medium text-[#333]">
-              {heroPhoto.headlineLine1} {heroPhoto.headlineLine2}
+            <p className="mt-4 max-w-[560px] text-[clamp(17px,1.6vw,20px)] leading-[1.35] font-medium text-[#333] max-md:mx-auto max-md:max-w-[36ch] max-md:text-balance md:mt-5">
+              {heroPhoto.headline}
             </p>
-            <p className="mt-2 max-w-[560px] text-[15px] leading-[1.5] text-[#333] sm:text-[17px]">
+            <p className="mt-2 max-w-[560px] text-[15px] leading-[1.5] text-[#333] max-md:mx-auto max-md:max-w-[36ch] sm:text-[17px]">
               {heroPhoto.subhead}{" "}
               <span className="font-semibold italic">{heroPhoto.subheadEmphasis}</span>
             </p>
-            <div className="mt-7 flex min-w-0 flex-wrap justify-start gap-4">
+            <div className="mt-6 flex min-w-0 flex-wrap justify-center gap-3 max-sm:mx-auto max-sm:max-w-[19rem] md:mt-7 md:justify-start md:gap-4">
               <Button
                 size="lg"
                 nativeButton={false}
@@ -319,7 +329,7 @@ function HeroPhoto() {
                 }
               />
             </div>
-            <div className="mt-7 flex items-center justify-start gap-3 text-left">
+            <div className="mt-5 flex items-center justify-center gap-2 text-center max-md:mx-auto max-md:max-w-[20rem] md:mt-7 md:justify-start md:gap-3 md:text-left">
               <ShieldCheck size={20} className="shrink-0 text-[rgba(51,51,51,0.7)]" />
               <p className="text-xs leading-[1.5] text-[rgba(51,51,51,0.7)]">
                 {heroPhoto.trustLine}
@@ -327,14 +337,14 @@ function HeroPhoto() {
             </div>
           </div>
         </div>
-        <div ref={portraitRef} className="hero-photo-portrait relative w-full max-w-[480px] shrink-0 lg:w-[min(40vw,480px)] lg:self-end">
+        <div ref={portraitRef} className="hero-photo-portrait relative w-full max-w-[480px] shrink-0 max-md:max-w-[19rem] lg:w-[min(40vw,480px)] lg:self-end">
           <Image
             src="/optimized/stan-hero-cutout.webp"
             alt={dictionary.team.stan.imageAlt}
             width={1100}
             height={1258}
             priority
-            sizes="(min-width: 1200px) 480px, (min-width: 1024px) 40vw, (min-width: 640px) 480px, calc(100vw - 56px)"
+            sizes="(min-width: 1200px) 480px, (min-width: 1024px) 40vw, (min-width: 768px) 480px, min(304px, calc(100vw - 56px))"
             className="h-auto w-full object-contain"
           />
           <a

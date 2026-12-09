@@ -7,13 +7,13 @@ import { CaretDown, Check, Globe, Phone } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { legalDisclaimerPath, localeOptions, localePath, type Locale } from "@/i18n/config";
-import { originalSiteLogo, siteConfig, siteLogo } from "@/data/site";
+import { siteConfig, siteLogo } from "@/data/site";
 import { toTelHref } from "@/lib/utils";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const SCROLL_THRESHOLD = 120;
-// The original logo artwork is inset 97px in its transparent canvas.
-const HERO_LOGO_LEFT_INSET = 97 / originalSiteLogo.width;
+// Match the existing brand animation's canvas with the cropped wordmark.
+const HERO_LOGO_LEFT_INSET = 97 / 2172;
 const COMPACT_PHONE_SCALE = 8 / 9;
 
 function saveLanguagePreference(locale: Locale) {
@@ -120,8 +120,9 @@ export function Header() {
     const measure = () => {
       const compact = base.getBoundingClientRect();
       const expanded = slot.getBoundingClientRect();
+      const inset = window.matchMedia("(min-width: 48rem)").matches ? HERO_LOGO_LEFT_INSET : 0;
       return {
-        x: expanded.left - compact.left - expanded.width * HERO_LOGO_LEFT_INSET,
+        x: expanded.left - compact.left - expanded.width * inset,
         y: expanded.top + window.scrollY - compact.top,
         width: expanded.width,
       };
@@ -213,7 +214,7 @@ export function Header() {
       <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-1 px-3 sm:h-28 sm:gap-4 sm:px-7 lg:h-32">
         <div ref={brandBaseRef} className="header-brand-base w-[clamp(5rem,22vw,8rem)] shrink-0 sm:w-[150px] lg:w-[190px]">
           <a ref={brandLinkRef} href={onLegalPage ? homeHref : "#top"} className="header-brand-link flex items-center">
-            <Image {...(hasHeroBrand ? originalSiteLogo : siteLogo)} alt={siteConfig.name} className="h-auto w-full" loading="eager" fetchPriority="high" unoptimized />
+            <Image {...siteLogo} alt={siteConfig.name} className={hasHeroBrand ? "h-auto" : "h-auto w-full"} loading="eager" fetchPriority="high" unoptimized />
           </a>
         </div>
         <div className="flex min-w-0 items-center gap-0.5 sm:gap-3 lg:gap-6">

@@ -10,13 +10,13 @@ const viewOnMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(searchQuery)}`;
 
 export function FindUsSection() {
-  const ref = useScrollReveal<HTMLElement>();
+  const ref = useScrollReveal<HTMLHeadingElement>();
   const { ui } = useLanguage();
 
   return (
-    <section ref={ref} className="find-us bg-white">
+    <section className="find-us bg-white">
       <div className="mx-auto max-w-[1200px] px-7 py-22">
-        <h2 className="m-0 mb-9.5 text-center text-[clamp(30px,3vw,36px)] leading-[1.15]">
+        <h2 ref={ref} className="m-0 mb-9.5 text-center text-[clamp(30px,3vw,36px)] leading-[1.15]">
           {ui.findUs.headingLead} <span className="font-bold">{ui.findUs.headingStrong}</span>
         </h2>
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] sm:aspect-[16/9]">

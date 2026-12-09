@@ -16,8 +16,8 @@ export function Footer() {
         <Image
           {...siteLogo}
           alt={siteConfig.name}
-          sizes="144px"
-          className="h-12 w-auto"
+          sizes="131px"
+          className="h-12 w-36 object-contain px-[6.5px]"
         />
         <div className="flex flex-wrap items-center gap-6 text-sm text-muted-fg">
           <a

@@ -8,10 +8,12 @@ import { Button } from "@/components/ui/button";
 import { PracticeAreaDialog } from "@/components/sections/PracticeAreaDialog";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { legalDisclaimerPath } from "@/i18n/config";
 import type { PracticeArea, PracticeAreaId } from "@/types/practiceArea";
 
 export function PracticeAreas() {
-  const ref = useScrollReveal<HTMLDivElement>({ stagger: true });
+  const headingRef = useScrollReveal<HTMLDivElement>();
+  const ref = useScrollReveal<HTMLDivElement>({ mode: "stagger" });
   const { dictionary, language, ui } = useLanguage();
   const practiceAreas = dictionary.practiceAreas;
   const [activePracticeAreaId, setActivePracticeAreaId] = useState<PracticeAreaId | null>(null);
@@ -51,13 +53,13 @@ export function PracticeAreas() {
   return (
     <section id="areas" className="practice-areas">
       <div className="mx-auto max-w-[1200px] px-7 py-22">
-        <div className="mb-10 flex flex-col items-center gap-0 text-center sm:items-start sm:text-left">
+        <div ref={headingRef} className="mb-10 flex flex-col items-center gap-0 text-center sm:items-start sm:text-left">
           <h2 className="m-0 text-[clamp(34px,4.5vw,52px)] leading-[1.1]">
             {ui.practiceAreas.heading}
           </h2>
-          <span className="max-w-[34rem] text-lg leading-[1.5] text-subtle-fg sm:max-w-none">
+          <p className="max-w-[34rem] text-lg leading-[1.5] font-semibold text-muted-fg italic sm:max-w-none">
             {ui.practiceAreas.subheading}
-          </span>
+          </p>
         </div>
 
         <Dialog.Root<PracticeArea>
@@ -113,7 +115,7 @@ export function PracticeAreas() {
 
         <div className="mt-12 flex flex-col items-center gap-5 text-center">
           <p className="m-0 font-heading text-[clamp(26px,3vw,32px)] leading-[1.2] font-semibold">
-            {ui.practiceAreas.ctaIntro} <span className="font-bold">{ui.practiceAreas.ctaStrong}</span>
+            {ui.practiceAreas.ctaIntro} <em className="font-sans text-[0.84em] font-semibold">{ui.practiceAreas.ctaStrong}</em>
           </p>
           <Button size="lg" nativeButton={false} className="h-auto min-w-0 w-full max-w-full rounded-md px-4 py-[17px] text-center text-[17px] whitespace-normal sm:w-auto sm:px-[30px]" render={<a href="#contact">{ui.practiceAreas.ctaLabel}</a>} />
         </div>
@@ -123,12 +125,18 @@ export function PracticeAreas() {
             {practiceAreas.map((area) => (
               <article key={area.id}>
                 <h3 className="font-heading text-2xl font-bold">{area.name}</h3>
+                <p className="mt-2 font-semibold">{area.description}</p>
                 <p className="mt-2">{area.details.introduction}</p>
+                <h4 className="mt-4 font-semibold">{ui.practiceAreaDialog.whatToKnow}</h4>
                 <ul className="mt-3 list-disc space-y-1 pl-5">
                   {area.details.keyPoints.map((point, index) => <li key={index}>{point}</li>)}
                 </ul>
               </article>
             ))}
+            <p className="text-sm text-muted-fg">
+              {ui.practiceAreaDialog.disclaimer}{" "}
+              <a href={legalDisclaimerPath(language)} className="underline underline-offset-2">{dictionary.legal.heading}</a>
+            </p>
           </div>
         </noscript>
       </div>

@@ -1,30 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowDown } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { trackEvent } from "@/lib/analytics";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { ScrollTrigger } from "@/lib/gsap";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { legalDisclaimerPath } from "@/i18n/config";
 
 type Matter = "yes" | "no" | null;
 
-function LegalMatterWatermark({
-  parallaxRef,
-}: {
-  parallaxRef: RefObject<HTMLDivElement | null>;
-}) {
-  const wrapRef = useRef<HTMLDivElement>(null);
+function LegalMatterWatermark() {
+  const watermarkRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    function updatePosition(clientX: number, clientY: number) {
-      const wrap = wrapRef.current;
-      if (!wrap) return;
+    const element = watermarkRef.current;
+    const section = element?.closest<HTMLElement>(".legal-matter");
+    if (!element || !section) return;
+    const wrap = element;
+    const spotlight = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+
+    function handlePointerMove(event: PointerEvent) {
+      if (!spotlight.matches) return;
       const rect = wrap.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
       const isInside = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height;
 
       if (!isInside) {
@@ -37,37 +39,35 @@ function LegalMatterWatermark({
       wrap.style.setProperty("--reveal-radius", "190px");
     }
 
-    function handlePointerMove(e: PointerEvent) {
-      updatePosition(e.clientX, e.clientY);
-    }
-
     function handlePointerLeave() {
-      wrapRef.current?.style.setProperty("--reveal-radius", "0px");
+      wrap.style.removeProperty("--reveal-radius");
     }
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    window.addEventListener("pointerleave", handlePointerLeave);
+    section.addEventListener("pointermove", handlePointerMove, { passive: true });
+    section.addEventListener("pointerleave", handlePointerLeave);
+    spotlight.addEventListener("change", handlePointerLeave);
     return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerleave", handlePointerLeave);
+      section.removeEventListener("pointermove", handlePointerMove);
+      section.removeEventListener("pointerleave", handlePointerLeave);
+      spotlight.removeEventListener("change", handlePointerLeave);
     };
   }, []);
 
   return (
     <div
-      ref={parallaxRef}
       aria-hidden="true"
-      className="absolute inset-x-0 bottom-4 z-0 flex justify-center will-change-transform sm:-bottom-10"
+      className="pointer-events-none absolute inset-x-0 top-1/2 z-0 flex -translate-y-1/2 justify-center"
     >
       <div
-        ref={wrapRef}
-        className="legal-matter-watermark relative w-[105%] max-w-none"
+        ref={watermarkRef}
+        className="legal-matter-watermark relative w-[105vw] max-w-[1600px] shrink-0"
       >
         <Image
           src="/optimized/phonenumbervector.webp"
           alt=""
           width={1600}
           height={293}
+          sizes="(min-width: 1524px) 1600px, 105vw"
           className="h-auto w-full max-w-none opacity-90"
         />
         <Image
@@ -75,6 +75,7 @@ function LegalMatterWatermark({
           alt=""
           width={1600}
           height={293}
+          sizes="(min-width: 1524px) 1600px, 105vw"
           className="legal-matter-watermark-light pointer-events-none absolute inset-0 h-auto w-full max-w-none opacity-90"
         />
       </div>
@@ -83,53 +84,17 @@ function LegalMatterWatermark({
 }
 
 export function LegalMatterPrompt() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const backgroundRef = useRef<HTMLDivElement>(null);
-  const foregroundRef = useScrollReveal<HTMLDivElement>();
+  const questionRef = useScrollReveal<HTMLDivElement>();
+  const supportingRef = useScrollReveal<HTMLDivElement>({ mode: "sequence", selector: "[data-matter-intro]", start: "top bottom" });
+  const expectationsHeadingRef = useScrollReveal<HTMLHeadingElement>();
+  const expectationsRef = useScrollReveal<HTMLUListElement>({ mode: "stagger" });
   const [matter, setMatter] = useState<Matter>(null);
-  const { dictionary, ui } = useLanguage();
+  const { dictionary, language, ui } = useLanguage();
   const { legalMatter } = dictionary.homepage;
 
-  useGSAP(
-    () => {
-      const section = sectionRef.current;
-      const background = backgroundRef.current;
-      if (!section || !background) return;
-
-      const media = gsap.matchMedia();
-
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const nextSection = section.nextElementSibling ?? section;
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            endTrigger: nextSection,
-            end: "top top",
-            scrub: 0.7,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        timeline
-          .fromTo(
-            background,
-            { y: 24, autoAlpha: 1 },
-            { y: -36, ease: "none", duration: 1 },
-          )
-          .to(background, { autoAlpha: 0, ease: "none", duration: 0.28 }, 0.72);
-
-        return () => timeline.kill();
-      });
-
-      media.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(background, { clearProps: "transform,opacity,visibility" });
-      });
-
-      return () => media.revert();
-    },
-    { scope: sectionRef },
-  );
+  useEffect(() => {
+    if (matter) ScrollTrigger.refresh(true);
+  }, [matter]);
 
   function choose(value: "yes" | "no") {
     setMatter(value);
@@ -145,19 +110,21 @@ export function LegalMatterPrompt() {
   const reveal = matter === "yes" ? legalMatter.yesReveal : matter === "no" ? legalMatter.noReveal : null;
 
   return (
-    <section ref={sectionRef} id="matter" className="legal-matter relative overflow-hidden bg-ink text-white">
-      <LegalMatterWatermark parallaxRef={backgroundRef} />
-      <div ref={foregroundRef} className="relative z-10 mx-auto max-w-[1000px] px-7 pt-18 pb-24 text-center">
-        <h2 className="m-0 text-[clamp(34px,5vw,56px)] leading-[1.1]">
-          {legalMatter.heading}
-        </h2>
-        <p className="mt-4 mb-16 text-lg text-[#B9B9B9]">
-          {legalMatter.subheading}
-        </p>
-        <div className="flex flex-wrap justify-center gap-4">
+    <section id="matter" className="legal-matter relative overflow-hidden bg-ink text-white">
+      <div className="relative mx-auto max-w-[1000px] px-7 pt-18 pb-20 text-center md:pb-24">
+        <div ref={questionRef} className="relative z-10 mb-10 md:mb-14">
+          <h2 className="m-0 text-[clamp(34px,5vw,56px)] leading-[1.1] text-balance">
+            {legalMatter.heading}
+          </h2>
+          <p className="mt-4 text-lg text-balance text-[#B9B9B9]">
+            {legalMatter.subheading}
+          </p>
+        </div>
+        <div className="relative isolate flex flex-wrap justify-center gap-4">
+          <LegalMatterWatermark />
           <Button
             onClick={() => choose("yes")}
-            className={`h-auto min-w-[150px] rounded-lg border-[1.5px] border-brand px-[34px] py-[18px] text-lg font-semibold ${
+            className={`relative z-10 h-auto min-w-[150px] rounded-lg border-[1.5px] border-brand px-[34px] py-[18px] text-lg font-semibold ${
               matter === "yes" ? "bg-brand text-white" : "bg-[rgba(255,0,0,0.19)] text-white hover:brightness-110"
             }`}
           >
@@ -166,7 +133,7 @@ export function LegalMatterPrompt() {
           <Button
             onClick={() => choose("no")}
             variant="outline"
-            className={`h-auto min-w-[150px] rounded-lg border-[1.5px] border-[#4A4A4A] px-[34px] py-[18px] text-lg font-semibold text-white hover:border-[#888] ${
+            className={`relative z-10 h-auto min-w-[150px] rounded-lg border-[1.5px] border-[#4A4A4A] px-[34px] py-[18px] text-lg font-semibold text-white hover:border-[#888] ${
               matter === "no" ? "bg-[#2A2A2A]" : "bg-[rgba(255,255,255,0.10)]"
             }`}
           >
@@ -174,7 +141,7 @@ export function LegalMatterPrompt() {
           </Button>
         </div>
         {reveal && (
-          <div className="animate-bostan-reveal mt-7.5">
+          <div className="animate-bostan-reveal relative z-10 mt-7.5">
             <p className="mb-4.5 text-xl font-semibold text-[#E4E4E4]">
               {reveal.heading}
             </p>
@@ -192,6 +159,35 @@ export function LegalMatterPrompt() {
             />
           </div>
         )}
+        <div className="legal-matter-support relative isolate z-10 mt-14 md:mt-23 lg:mt-30">
+          <div ref={supportingRef}>
+            <span data-matter-intro aria-hidden="true" className="mx-auto mb-5 block h-0.5 w-8 bg-brand md:mb-6" />
+            <h3 className="text-[clamp(36px,4.4vw,58px)] leading-[1.04] tracking-[-0.015em] text-balance">
+              <span data-matter-intro className="block">{legalMatter.supportingHeading}</span>{" "}
+              <em data-matter-intro className="mx-auto mt-2.5 block max-w-[34ch] font-sans text-[0.59em] leading-[1.2] font-semibold tracking-[-0.025em] text-balance md:mt-3">{legalMatter.supportingEmphasis}</em>
+            </h3>
+            <p data-matter-intro className="mx-auto mt-5 max-w-[61ch] text-base leading-[1.7] text-white/88 md:mt-6 md:text-lg">
+              {legalMatter.supportingBody}
+            </p>
+          </div>
+          <h4 ref={expectationsHeadingRef} className="mt-11 font-heading text-[clamp(26px,2.3vw,32px)] leading-tight font-semibold md:mt-14">{legalMatter.expectationsHeading}</h4>
+          <ul ref={expectationsRef} className="mt-5 grid gap-7 md:mt-6 md:grid-cols-3 md:gap-8 md:text-left lg:gap-12">
+            {legalMatter.expectations.map(({ title, body }) => (
+              <li key={title} className="mx-auto w-full max-w-[35ch] border-t border-white/15 pt-4 text-base leading-relaxed text-white/85 md:mx-0 md:max-w-none md:pt-5">
+                <strong className="mb-1.5 block font-heading text-[22px] leading-tight font-semibold text-white">{title}</strong>{" "}{body}
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-10 max-w-[56ch] text-sm leading-relaxed text-white/80 md:mt-13">
+            {ui.practiceAreaDialog.disclaimer}{" "}
+            <a
+              href={legalDisclaimerPath(language)}
+              className="inline-block text-white underline underline-offset-4 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {dictionary.legal.heading}
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );

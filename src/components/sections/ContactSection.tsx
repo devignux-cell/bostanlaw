@@ -18,7 +18,8 @@ const consultationFieldClass =
   "consultation-field h-auto rounded-[7px] border border-[#333] bg-[rgba(26,26,26,0.6)] px-4 py-3.5 text-base text-white backdrop-blur-[2px] placeholder:text-[#7A7A7A] focus-visible:ring-0";
 
 export function ContactSection() {
-  const ref = useScrollReveal<HTMLElement>();
+  const detailsRef = useScrollReveal<HTMLDivElement>({ start: "top bottom+=36px" });
+  const formRef = useScrollReveal<HTMLFormElement>({ start: "top bottom+=36px" });
   const { ui, language, dictionary } = useLanguage();
 
   function handleInvalid(event: React.FormEvent<HTMLInputElement>) {
@@ -57,7 +58,7 @@ export function ContactSection() {
   }
 
   return (
-    <section ref={ref} id="contact" className="contact relative overflow-hidden text-white">
+    <section id="contact" className="contact relative overflow-hidden text-white">
       <Image
         src="/optimized/contact-background.webp"
         alt=""
@@ -73,7 +74,7 @@ export function ContactSection() {
         }}
       />
       <div className="relative mx-auto grid max-w-[1080px] grid-cols-1 items-start gap-14 px-7 py-22 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div className="flex flex-col items-center text-center md:items-start md:text-left">
+        <div ref={detailsRef} className="flex flex-col items-center text-center md:items-start md:text-left">
           <h2 className="m-0 text-[clamp(36px,5vw,60px)] leading-[1.05] opacity-80">
             {ui.contact.headingLine1}
             <br />
@@ -100,7 +101,7 @@ export function ContactSection() {
           </a>
         </div>
 
-        <form onSubmit={handleSubmit} className="grid min-w-0 gap-3.5">
+        <form ref={formRef} onSubmit={handleSubmit} className="grid min-w-0 gap-3.5">
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <div>
               <Label htmlFor="name" className="sr-only">

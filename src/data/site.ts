@@ -2,7 +2,7 @@ import type { SiteConfig } from "@/types/site";
 
 export const siteConfig: SiteConfig = {
   name: "BOSTAN LAW",
-  legalName: "BOSTAN LAW, PLLC",
+  legalName: "BOSTAN LAW PLLC",
   shortName: "BOSTAN LAW",
   description:
     "Personal injury attorney serving Boston, MA. Free consultation. No fee unless we win.",
@@ -25,13 +25,7 @@ export const siteConfig: SiteConfig = {
 };
 
 export const siteLogo = {
-  src: "/optimized/bostan-law-blue.webp",
-  width: 1086,
-  height: 362,
-};
-
-export const originalSiteLogo = {
-  src: "/bostanlawmorespacelogo.png",
-  width: 2172,
-  height: 724,
+  src: "/optimized/bostan-law-wordmark.webp",
+  width: 1440,
+  height: 243,
 };
