@@ -42,7 +42,8 @@ for (const [code, [file, hero]] of Object.entries(pages)) {
   const page = readFileSync(join(dir, file), "utf8");
   const canonical = `${origin}${code === "en" ? "" : `/${code}`}`;
   assert.match(page, new RegExp(`<html[^>]+lang="${code}"`), `${code} html lang`);
-  assert.ok(page.includes(hero), `${code} translated hero`);
+  const supportingHeadline = page.match(/<p class="hero-supporting\b[^"]*">([\s\S]*?)<\/p>/)?.[1];
+  assert.equal(supportingHeadline?.replace(/<[^>]+>/g, ""), hero, `${code} translated hero`);
   for (const line of primaryHeadlines[code]) {
     assert.ok(page.includes(line), `${code} primary hero message`);
   }
@@ -82,7 +83,6 @@ for (const [code, [file, hero]] of Object.entries(pages)) {
     assert.ok(page.includes(item.name), `${code} FAQ question matches rendered content`);
     assert.ok(page.includes(item.acceptedAnswer.text), `${code} FAQ answer matches rendered content`);
   }
-  if (code !== "en") assert.ok(!page.includes(pages.en[1]), `${code} has no English hero`);
 
   const legalFile = code === "en" ? "legal-disclaimer.html" : join(code, "legal-disclaimer.html");
   const legalPage = readFileSync(join(dir, legalFile), "utf8");

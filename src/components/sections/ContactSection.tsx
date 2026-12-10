@@ -75,10 +75,10 @@ export function ContactSection() {
       />
       <div className="relative mx-auto grid max-w-[1080px] grid-cols-1 items-start gap-14 px-7 py-22 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div ref={detailsRef} className="flex flex-col items-center text-center md:items-start md:text-left">
-          <h2 className="m-0 text-[clamp(36px,5vw,60px)] leading-[1.05] opacity-80">
+          <h2 className="m-0 text-[clamp(36px,5vw,60px)] leading-[1.05] text-balance opacity-80">
             {ui.contact.headingLine1}
             <br />
-            {ui.contact.headingLine2}
+            <em className="heading-emphasis">{ui.contact.headingLine2}</em>
           </h2>
           <p className="mt-5 mb-7.5 max-w-[340px] text-lg leading-[1.5] text-[#B9B9B9]">
             {ui.contact.subheading}

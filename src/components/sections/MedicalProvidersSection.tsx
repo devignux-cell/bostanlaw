@@ -10,10 +10,10 @@ export function MedicalProvidersSection({ copy }: { copy: MedicalProvidersCopy }
       <div className="mx-auto max-w-[1200px] px-7 py-22">
         <ScrollReveal>
           <p className="mb-3 text-xs font-bold tracking-[0.12em] text-ink">{copy.eyebrow}</p>
-          <h2 id="medical-providers-heading" className="text-[clamp(34px,4.5vw,52px)] leading-[1.1] text-ink">
+          <h2 id="medical-providers-heading" className="section-heading text-ink">
             {copy.heading}
           </h2>
-          <p className="mt-4 text-lg leading-[1.5] text-muted-fg sm:text-xl"><BrandCopy>{copy.introduction}</BrandCopy></p>
+          <p className="mt-4 max-w-[75ch] text-lg leading-[1.5] text-pretty text-muted-fg sm:text-xl"><BrandCopy>{copy.introduction}</BrandCopy></p>
         </ScrollReveal>
 
         <div className="mt-9 grid gap-8 border-t border-line pt-8 text-left lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
@@ -50,7 +50,7 @@ export function MedicalProvidersSection({ copy }: { copy: MedicalProvidersCopy }
         </div>
 
         <div className="mt-8">
-          <p className="text-lg leading-snug font-semibold text-ink italic">{copy.closing.title}</p>
+          <p className="brand-tagline text-ink max-sm:text-balance"><em>{copy.closing.title}</em></p>
           <p className="mt-1.5 text-base leading-[1.65] text-[#444]"><BrandCopy>{copy.closing.body}</BrandCopy></p>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 md:justify-start">

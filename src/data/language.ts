@@ -18,7 +18,7 @@ export const uiContent = {
     },
     practiceAreas: {
       heading: "Practice Areas",
-      subheading: "Every injury has a story. We make sure yours is heard.",
+      subheading: ["Every injury has a story. ", "We make sure yours is heard."] as const,
       ctaIntro: "If Any of These Sound Familiar,",
       ctaStrong: "Let's Talk.",
       ctaLabel: "Get your free consultation",
@@ -86,7 +86,7 @@ export const uiContent = {
     },
     practiceAreas: {
       heading: "Areas de practica",
-      subheading: "Cada lesión tiene una historia. Nos aseguramos de que la suya se escuche.",
+      subheading: ["Cada lesión tiene una historia. ", "Nos aseguramos de que la suya se escuche."] as const,
       ctaIntro: "Si algo de esto le suena familiar,",
       ctaStrong: "hablemos.",
       ctaLabel: "Obtenga su consulta gratis",

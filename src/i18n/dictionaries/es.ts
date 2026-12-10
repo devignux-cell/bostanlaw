@@ -12,7 +12,7 @@ const dictionary = {
     language: { currentAriaLabel: "Elegir idioma del sitio", menuLabel: "Idiomas disponibles" },
     header: { consultation: "Consulta gratis", callAria: "Llamar al" },
     hero: { callNowFree: "Llame ahora, es gratis", callNow: "Llame ahora", yes: "Sí", no: "No", portraitAlt: "Abogado de BOSTAN LAW" },
-    practiceAreas: { heading: "Áreas de práctica", subheading: "Cada lesión tiene una historia. Nos aseguramos de que la suya se escuche.", ctaIntro: "Si algo de esto le resulta familiar,", ctaStrong: "hablemos.", ctaLabel: "Obtenga su consulta gratis" },
+    practiceAreas: { heading: "Áreas de práctica", subheading: ["Cada lesión tiene una historia. ", "Nos aseguramos de que la suya se escuche."], ctaIntro: "Si algo de esto le resulta familiar,", ctaStrong: "hablemos.", ctaLabel: "Obtenga su consulta gratis" },
     whyChoose: { headingLead: "Por qué los clientes confían en", subheading: "Respuestas claras. Atención personalizada. Compromiso demostrado." },
     faq: { heading: "Preguntas frecuentes" },
     findUs: { headingLead: "Dónde", headingStrong: "encontrarnos", mapTitle: "Ubicación de BOSTAN LAW", viewMapsAria: "Ver en Google Maps", directionsAria: "Obtener indicaciones" },

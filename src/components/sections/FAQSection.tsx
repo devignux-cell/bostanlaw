@@ -18,7 +18,7 @@ export function FAQSection() {
   return (
     <section className="faq">
       <div className="mx-auto max-w-[1200px] px-7 py-22">
-        <h2 ref={headingRef} className="m-0 mb-8.5 text-center text-[clamp(34px,4.5vw,52px)] leading-[1.1] sm:text-left">
+        <h2 ref={headingRef} className="section-heading m-0 mb-8.5 text-center sm:text-left">
           {ui.faq.heading}
         </h2>
         <Accordion ref={ref} className="border-t border-line-strong">

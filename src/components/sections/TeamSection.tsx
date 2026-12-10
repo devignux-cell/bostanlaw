@@ -14,10 +14,10 @@ export function TeamSection({ copy }: { copy: TeamCopy }) {
     <section id="team" aria-labelledby="team-heading" className="border-b border-line bg-white">
       <div className="mx-auto max-w-[1200px] px-7 py-22">
         <ScrollReveal className="mb-12 text-center sm:mb-16 sm:text-left">
-          <h2 id="team-heading" className="m-0 text-[clamp(34px,4.5vw,52px)] leading-[1.1] text-ink">
+          <h2 id="team-heading" className="section-heading m-0 text-ink">
             {copy.heading}
           </h2>
-          <p className="mx-auto mt-4 max-w-[34rem] text-lg leading-[1.5] text-subtle-fg sm:mx-0 sm:max-w-none sm:text-xl">{copy.subtitle}</p>
+          <p className="mx-auto mt-4 max-w-[34rem] text-lg leading-[1.5] text-muted-fg max-sm:text-balance sm:mx-0 sm:max-w-none sm:text-xl">{copy.subtitle}</p>
         </ScrollReveal>
 
         <article aria-labelledby="stan-heading" className="text-left">

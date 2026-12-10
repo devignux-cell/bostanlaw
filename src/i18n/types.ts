@@ -1,4 +1,4 @@
-import type { HomepageContent } from "@/types/homepage";
+import type { EmphasizedText, HomepageContent } from "@/types/homepage";
 import type { PracticeArea } from "@/types/practiceArea";
 import type { Faq } from "@/types/faq";
 
@@ -7,7 +7,7 @@ export interface UiCopy {
   header: { consultation: string; callAria: string };
   footer: { copyrightLabel: string };
   hero: { callNowFree: string; callNow: string; yes: string; no: string; portraitAlt: string };
-  practiceAreas: { heading: string; subheading: string; ctaIntro: string; ctaStrong: string; ctaLabel: string };
+  practiceAreas: { heading: string; subheading: EmphasizedText; ctaIntro: string; ctaStrong: string; ctaLabel: string };
   practiceAreaDialog: { learnMore: string; eyebrow: string; whatToKnow: string; close: string; disclaimer: string };
   whyChoose: { headingLead: string; subheading: string };
   faq: { heading: string };
