@@ -16,13 +16,13 @@ export function WhyChooseUs() {
     <section className="why-choose-us border-y border-line bg-cream">
       <div className="mx-auto max-w-[1200px] px-7 py-22">
         <div ref={headingRef} className="mb-17 flex flex-col gap-2 text-center sm:text-left">
-          <h2 className="m-0 text-[clamp(34px,4.5vw,52px)] leading-[1.1] text-balance">
+          <h2 className="section-heading m-0">
             <BrandCopy sizes="(min-width: 1156px) 224px, (min-width: 756px) 20vw, 146px">
               {`${ui.whyChoose.headingLead} ${siteConfig.name}`}
             </BrandCopy>
           </h2>
-          <p className="mx-auto max-w-[30rem] text-xl leading-[1.5] font-semibold text-muted-fg italic sm:mx-0 sm:max-w-none">
-            {ui.whyChoose.subheading}
+          <p className="brand-tagline mx-auto max-w-[30rem] text-muted-fg max-sm:text-balance sm:mx-0 sm:max-w-none">
+            <em>{ui.whyChoose.subheading}</em>
           </p>
         </div>
         <div

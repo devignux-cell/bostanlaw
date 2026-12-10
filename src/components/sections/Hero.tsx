@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { ArrowRight, Phone, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
+import { EmphasizedCopy } from "@/components/EmphasizedCopy";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { siteConfig, siteLogo } from "@/data/site";
@@ -129,7 +130,7 @@ function HeroSplit() {
       </div>
       <div className="rounded-xl bg-ink px-[34px] py-10 text-white">
         <div className="mb-2 font-heading text-2xl leading-[1.2] font-bold">
-          {legalMatter.heading}
+          <EmphasizedCopy className="heading-emphasis">{legalMatter.heading}</EmphasizedCopy>
         </div>
         <p className="mb-6 text-[15px] leading-[1.5] text-[#B9B9B9]">
           {legalMatter.subheading}
@@ -295,12 +296,12 @@ function HeroPhoto() {
                 ) : heroPhoto.primaryLine2}
               </span>
             </h1>
-            <p className="mt-4 max-w-[560px] text-[clamp(17px,1.6vw,20px)] leading-[1.35] font-medium text-[#333] max-md:mx-auto max-md:max-w-[36ch] max-md:text-balance md:mt-5">
-              {heroPhoto.headline}
+            <p className="hero-supporting mt-4 max-w-[560px] text-pretty text-ink max-md:mx-auto md:mt-5">
+              <EmphasizedCopy className="font-bold whitespace-nowrap text-brand">{heroPhoto.headline}</EmphasizedCopy>
             </p>
-            <p className="mt-2 max-w-[560px] text-[15px] leading-[1.5] text-[#333] max-md:mx-auto max-md:max-w-[36ch] sm:text-[17px]">
+            <p className="mt-2 max-w-[560px] text-[15px] leading-[1.5] text-pretty text-[#333] max-md:mx-auto max-md:max-w-[36ch] sm:text-[17px]">
               {heroPhoto.subhead}{" "}
-              <span className="font-semibold italic">{heroPhoto.subheadEmphasis}</span>
+              <em className="font-semibold">{heroPhoto.subheadEmphasis}</em>
             </p>
             <div className="mt-6 flex min-w-0 flex-wrap justify-center gap-3 max-sm:mx-auto max-sm:max-w-[19rem] md:mt-7 md:justify-start md:gap-4">
               <Button

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowDown } from "@phosphor-icons/react/dist/ssr";
+import { EmphasizedCopy } from "@/components/EmphasizedCopy";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { trackEvent } from "@/lib/analytics";
@@ -113,8 +114,8 @@ export function LegalMatterPrompt() {
     <section id="matter" className="legal-matter relative overflow-hidden bg-ink text-white">
       <div className="relative mx-auto max-w-[1000px] px-7 pt-18 pb-20 text-center md:pb-24">
         <div ref={questionRef} className="relative z-10 mb-10 md:mb-14">
-          <h2 className="m-0 text-[clamp(34px,5vw,56px)] leading-[1.1] text-balance">
-            {legalMatter.heading}
+          <h2 className="section-heading m-0">
+            <EmphasizedCopy className="heading-emphasis">{legalMatter.heading}</EmphasizedCopy>
           </h2>
           <p className="mt-4 text-lg text-balance text-[#B9B9B9]">
             {legalMatter.subheading}

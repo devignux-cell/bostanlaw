@@ -15,7 +15,7 @@ export const homepageContentByLanguage: Record<"en" | "es", HomepageContent> = {
       brandDescriptor: "Injury Attorney",
       primaryLine1: "Injured?",
       primaryLine2: "CALL STAN",
-      headline: "Hurt in an accident? Call Stan!",
+      headline: ["Hurt in an accident? ", "Call Stan!"],
       subhead: "Your consultation is completely free, and you never pay a fee unless we recover compensation for you.",
       subheadEmphasis: "Straight answers, zero pressure.",
       trustLine: "No pressure. No obligation. We're here for you.",
@@ -26,7 +26,7 @@ export const homepageContentByLanguage: Record<"en" | "es", HomepageContent> = {
         "Dedicated to getting you the justice and compensation you deserve",
     },
     legalMatter: {
-      heading: "Do you have a legal matter?",
+      heading: ["Do you have a ", "legal matter?"],
       subheading: "We’re here for you. Just tell us where you're at.",
       yesReveal: {
         heading: "Let's talk. Tell us what happened ->",
@@ -83,7 +83,7 @@ export const homepageContentByLanguage: Record<"en" | "es", HomepageContent> = {
       brandDescriptor: "Abogado de lesiones personales",
       primaryLine1: "¿Se lesionó?",
       primaryLine2: "LLAME A STAN",
-      headline: "¿Se lesionó en un accidente? ¡Llame a Stan!",
+      headline: ["¿Se lesionó en un accidente? ", "¡Llame a Stan!"],
       subhead: "Su consulta es totalmente gratuita y usted nunca paga honorarios a menos que obtengamos una compensación para usted.",
       subheadEmphasis: "Respuestas claras, sin presión.",
       trustLine: "Sin presión. Sin obligación. Estamos aquí para ayudarle.",
@@ -94,7 +94,7 @@ export const homepageContentByLanguage: Record<"en" | "es", HomepageContent> = {
         "Dedicados a conseguir la justicia y compensación que usted merece",
     },
     legalMatter: {
-      heading: "¿Tiene un asunto legal?",
+      heading: ["¿Tiene un ", "asunto legal?"],
       subheading: "Estamos aquí para ayudarle. Díganos en qué situación se encuentra.",
       yesReveal: {
         heading: "Hablemos. Cuéntenos qué pasó →",

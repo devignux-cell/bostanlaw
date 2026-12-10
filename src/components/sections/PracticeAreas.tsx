@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { Dialog } from "@base-ui/react/dialog";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { EmphasizedCopy } from "@/components/EmphasizedCopy";
 import { Button } from "@/components/ui/button";
 import { PracticeAreaDialog } from "@/components/sections/PracticeAreaDialog";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -53,12 +54,12 @@ export function PracticeAreas() {
   return (
     <section id="areas" className="practice-areas">
       <div className="mx-auto max-w-[1200px] px-7 py-22">
-        <div ref={headingRef} className="mb-10 flex flex-col items-center gap-0 text-center sm:items-start sm:text-left">
-          <h2 className="m-0 text-[clamp(34px,4.5vw,52px)] leading-[1.1]">
+        <div ref={headingRef} className="mb-10 flex flex-col items-center gap-2 text-center sm:items-start sm:text-left">
+          <h2 className="section-heading m-0">
             {ui.practiceAreas.heading}
           </h2>
-          <p className="max-w-[34rem] text-lg leading-[1.5] font-semibold text-muted-fg italic sm:max-w-none">
-            {ui.practiceAreas.subheading}
+          <p className="brand-tagline max-w-[34rem] text-muted-fg max-sm:text-balance sm:max-w-none">
+            <EmphasizedCopy>{ui.practiceAreas.subheading}</EmphasizedCopy>
           </p>
         </div>
 
@@ -114,8 +115,8 @@ export function PracticeAreas() {
         </Dialog.Root>
 
         <div className="mt-12 flex flex-col items-center gap-5 text-center">
-          <p className="m-0 font-heading text-[clamp(26px,3vw,32px)] leading-[1.2] font-semibold">
-            {ui.practiceAreas.ctaIntro} <em className="font-sans text-[0.84em] font-semibold">{ui.practiceAreas.ctaStrong}</em>
+          <p className="m-0 font-heading text-[clamp(26px,3vw,32px)] leading-[1.2] font-semibold text-balance">
+            {ui.practiceAreas.ctaIntro} <em className="heading-emphasis">{ui.practiceAreas.ctaStrong}</em>
           </p>
           <Button size="lg" nativeButton={false} className="h-auto min-w-0 w-full max-w-full rounded-md px-4 py-[17px] text-center text-[17px] whitespace-normal sm:w-auto sm:px-[30px]" render={<a href="#contact">{ui.practiceAreas.ctaLabel}</a>} />
         </div>

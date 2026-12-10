@@ -1,5 +1,8 @@
 export type HeroVariant = "statement" | "split" | "centered" | "photo";
 
+// Each locale controls the emphasis position and the surrounding spaces.
+export type EmphasizedText = readonly [before: string, emphasis: string, after?: string];
+
 export interface HeroContent {
   eyebrow: string;
   headlineLead: string;
@@ -12,7 +15,7 @@ export interface HeroPhotoContent {
   brandDescriptor: string;
   primaryLine1: string;
   primaryLine2: string;
-  headline: string;
+  headline: EmphasizedText;
   subhead: string;
   subheadEmphasis: string;
   trustLine: string;
@@ -29,7 +32,7 @@ export interface LegalMatterReveal {
 }
 
 export interface LegalMatterContent {
-  heading: string;
+  heading: EmphasizedText;
   subheading: string;
   yesReveal: LegalMatterReveal;
   noReveal: LegalMatterReveal;
